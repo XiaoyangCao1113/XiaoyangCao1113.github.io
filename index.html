@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/newsreader-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=20261204-2">
+<link rel="stylesheet" href="/site.css?v=20261204-3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Xiaoyang Cao","alternateName":"曹骁扬","url":"https://xiaoyangcao1113.github.io/","image":"https://xiaoyangcao1113.github.io/images/og.jpg","jobTitle":"M.S. student","affiliation":[{"@type":"CollegeOrUniversity","name":"Massachusetts Institute of Technology"},{"@type":"Organization","name":"MIT Laboratory for Information and Decision Systems","url":"https://lids.mit.edu/"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"sameAs":["https://scholar.google.com/citations?user=XVWuYHAAAAAJ","https://github.com/XiaoyangCao1113","https://www.linkedin.com/in/xiaoyangcao","https://x.com/SeanCao253269","https://orcid.org/0009-0001-5970-071X"]}
 </script>
@@ -30,7 +30,7 @@
 <header class="intro" id="about">
   <div class="intro-copy">
     <h1 class="name"><span class="name-en">Xiaoyang Cao</span> <span class="name-zh" lang="zh-Hans">曹骁扬</span></h1>
-    <p class="notice" data-until="2026-12-13">I’ll be at NeurIPS 2026 in Atlanta, Dec 10–12. Happy to chat, <a href="#availability">pick a time</a>.</p>
+    <p class="notice" data-until="2026-12-13">I’ll be at NeurIPS 2026 in Atlanta, Dec 10–12. Happy to chat, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2V8CCMJ_D755VlrwIbF56EsM04DmaxHCH3dKlTMu_0StsLv4twIlZ_UFwPyq19U90pNssQjnln" target="_blank" rel="noopener">book a time</a>.</p>
     <div class="bio-copy">
       <p>Hi! I’m a master’s student at MIT. I am affiliated with the <a href="https://idss.mit.edu/">Institute for Data, Systems, and Society (IDSS)</a>, the <a href="https://cse.mit.edu/">Center for Computational Science and Engineering (CCSE)</a>, and the <a href="https://lids.mit.edu/">Laboratory for Information and Decision Systems (LIDS)</a>. I am advised by <a href="https://miba.dev/">Michiel Bakker</a>. Before MIT, I received my B.S. in Mathematics and Physics from <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a> in 2025.</p>
   <p>I study how intelligence arises and how to make AI safe. I’m currently exploring this through <a href="#multi-agent-emergence">multi-agent systems</a> and <a href="#scalable-oversight">scalable oversight</a>.</p>
@@ -54,12 +54,10 @@
     <p class="role">M.S. student at MIT <a href="https://idss.mit.edu/">IDSS</a>, <a href="https://cse.mit.edu/">CCSE</a>, and <a href="https://lids.mit.edu/">LIDS</a></p>
     <p class="meta">Cambridge, MA</p>
   </div>
-  <section class="avail" id="availability" aria-label="Availability at NeurIPS" hidden>
+  <section class="avail" id="availability" aria-label="Coffee chats at NeurIPS" data-until="2026-12-13">
     <div class="avail-head"><h2>At NeurIPS</h2><span>Atlanta · ET</span></div>
-    <div class="avail-grid"></div>
-    <p class="avail-legend"><span class="sw free"></span>Open <span class="sw busy"></span>Occupied</p>
-    <div class="avail-pick" aria-live="polite" hidden></div>
-    <p class="avail-foot">Coffee chats are 30 minutes. Click an open slot to email me.</p>
+    <p class="avail-text">Free for 30-minute coffee chats Dec 10–12, 10am to 5pm. Pick any open slot and you’ll get a calendar invite.</p>
+    <a class="avail-btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2V8CCMJ_D755VlrwIbF56EsM04DmaxHCH3dKlTMu_0StsLv4twIlZ_UFwPyq19U90pNssQjnln" target="_blank" rel="noopener">See open times and book</a>
   </section>
 </header>
 <nav class="section-nav" aria-label="On this page">
@@ -180,67 +178,10 @@
 </main>
 <script>
 (function(){
-  var u=[120,121,99,97,111];
-  var d=[109,105,116,46,101,100,117];
-  var addr=String.fromCharCode.apply(null,u)+String.fromCharCode(64)+String.fromCharCode.apply(null,d);
   var ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  var hm=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
-  document.querySelectorAll('.notice[data-until]').forEach(function(el){
+  document.querySelectorAll('[data-until]').forEach(function(el){
     if(ymd>=el.getAttribute('data-until'))el.remove();
   });
-  var box=document.getElementById('availability');
-  if(!box||!window.fetch)return;
-  var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  function fmt(m){var h=Math.floor(m/60),n=m%60;return(h<10?'0':'')+h+':'+(n<10?'0':'')+n;}
-  fetch('/availability.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(data){
-    var keys=Object.keys(data.days).sort().filter(function(k){return k>=ymd;});
-    if(!keys.length)return;
-    var h0=data.hours[0]*60,h1=data.hours[1]*60,step=data.step||30,html='',open=0;
-    keys.forEach(function(k){
-      var p=k.split('-').map(Number),dt=new Date(Date.UTC(p[0],p[1]-1,p[2]));
-      var name=WD[dt.getUTCDay()]+', '+MO[p[1]-1]+' '+p[2];
-      var busy=data.days[k].busy||[];
-      html+='<div class="avail-col"><p class="avail-date">'+WD[dt.getUTCDay()]+'<span>'+MO[p[1]-1]+' '+p[2]+'</span></p>';
-      for(var m=h0;m<h1;m+=step){
-        var t=fmt(m),gone=k===ymd&&fmt(m+step)<=hm;
-        if(gone||busy.indexOf(t)>=0){
-          html+='<span class="slot busy" title="Occupied">'+t+'</span>';
-        }else{
-          open++;
-          html+='<button type="button" class="slot" data-when="'+name+', '+t+'\u2013'+fmt(m+step)+' ET" aria-pressed="false">'+t+'</button>';
-        }
-      }
-      html+='</div>';
-    });
-    if(!open)return;
-    var grid=box.querySelector('.avail-grid'),pick=box.querySelector('.avail-pick');
-    grid.innerHTML=html;
-    function pickSlot(b){
-      grid.querySelectorAll('button.slot').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      var when=b.getAttribute('data-when');
-      var su='Coffee chat at NeurIPS: '+when;
-      var bd='Hi Xiaoyang,\n\nWould '+when+' work for a coffee chat at NeurIPS?\n\n';
-      var e=encodeURIComponent;
-      var gm='https://mail.google.com/mail/?view=cm&fs=1&to='+e(addr)+'&su='+e(su)+'&body='+e(bd);
-      var ol='https://outlook.live.com/mail/0/deeplink/compose?to='+e(addr)+'&subject='+e(su)+'&body='+e(bd);
-      var mt='mai'+'lto:'+addr+'?subject='+e(su)+'&body='+e(bd);
-      pick.innerHTML='<p class="pick-when">'+when+'</p><p class="pick-via">Email me via '+
-        '<a href="'+gm+'" target="_blank" rel="noopener">Gmail</a>'+
-        '<a href="'+ol+'" target="_blank" rel="noopener">Outlook</a>'+
-        '<a href="'+mt+'">Mail app</a>'+
-        '<button type="button" class="pick-copy">Copy address</button></p>';
-      pick.hidden=false;
-      pick.querySelector('.pick-copy').addEventListener('click',function(){
-        var btn=this;
-        function done(){btn.textContent='Copied '+addr;}
-        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,function(){btn.textContent=addr;});}
-        else{btn.textContent=addr;}
-      });
-    }
-    grid.addEventListener('click',function(ev){var b=ev.target.closest('button.slot');if(b)pickSlot(b);});
-    box.hidden=false;
-  }).catch(function(){});
 })();
 (function(){
   var u=[120,121,99,97,111];
