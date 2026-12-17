@@ -84,19 +84,28 @@
 How intelligence emerges in collectives of interacting agents (multi-agent reinforcement learning, populations of LLM agents), and how oversight can keep pace with increasingly capable AI systems (scalable oversight, alignment).
 
 % ================= publications =================
-\section{Publications}
+\section{Publications {\normalsize\normalfont\lowercase{(* equal contribution)}}}
 
 \begin{enumerate}[label={[\arabic*]},leftmargin=1.8em,itemsep=4pt,parsep=0pt,topsep=0pt]
   \item \me, Jingqi Li, Zhe Fu, Alexandre M. Bayen. ``Who Bears the Burden? Learning Responsibility for Shared Constraints in Multi-Agent Reinforcement Learning.'' \textit{International Conference on Learning Representations (ICLR)}, 2027.
+  \item \me*, Yanlong Liu*, Xuan Jiang, Ao Qu, Sraavya Sambara, Mian Wu, Yanchen Liu, Yuhan Tang, Awad Abdelhalim, Jinhua Zhao, Paul Pu Liang, Michiel A. Bakker. ``Full Visibility Makes Agent Swarms Converge Prematurely.'' \textit{AAAI 2027 Workshop on Measuring Collective Intelligence in Agentic Systems (WMAC)}.
   \item \me, Siddarth Srinivasan, Michiel A. Bakker. ``Do Modules Stay in Their Lane? Role Drift in Compound LLM Systems.'' \textit{Under review}, 2026.
   \item Haiwen Li, Soham De, \me, Jay Baxter, Brad Miller, Martin Saveski, Michiel A. Bakker. ``Community Alignment for AI Community Note Writing.'' \textit{Under review}, 2026.
-  \item \me, Zelai Xu, Mo Guang, Kaiwen Long, Michiel Bakker, Yu Wang, Chao Yu. ``RE-PO: Robust Enhanced Policy Optimization as a General Framework for LLM Alignment.'' \textit{International Conference on Learning Representations (ICLR)}, 2026.
+  \item \me*, Zelai Xu*, Mo Guang, Kaiwen Long, Michiel Bakker, Yu Wang, Chao Yu. ``RE-PO: Robust Enhanced Policy Optimization as a General Framework for LLM Alignment.'' \textit{International Conference on Learning Representations (ICLR)}, 2026.
   \item \me, Zhe Fu, Alexandre M. Bayen. ``Pareto Control Barrier Function for Inner Safe Set Maximization Under Input Constraints.'' \textit{American Control Conference (ACC)}, 2025.
   \item \me, Dingyi Zhuang, Shenhao Wang, Jinhua Zhao. ``Virtual Nodes Improve Long-term Traffic Prediction.'' \textit{Transportation Research Board Annual Meeting (TRB)}, 2025.
 \end{enumerate}
 
 % ================= research experience =================
 \section{Research Experience}
+
+\project{\textbf{Coordination in Swarms of LLM Coding Agents} \textbf{[2]}
+  \blink{https://arxiv.org/abs/2612.10221}{arXiv}}
+  {Sep 2026 -- Present}{Advised by Prof. \Bakker, MIT}
+\begin{points}
+  \item Found that in swarms of 32 coding agents, full visibility leads agents to herd on one program lineage and stop improving on the held-out judge, and spreads grader-overfitted code to almost the entire swarm.
+  \item Showed that sparse networks, where each agent sees only a few others, gained 5 to 16 times more on the held-out test set after fully visible swarms stalled, and stopped overfitting from spreading in 12 of 13 runs.
+\end{points}
 
 \project{\textbf{Learning Responsibility for Shared Constraints in MARL} \textbf{[1]}
   \blink{https://arxiv.org/abs/2610.07491}{arXiv} \blink{https://lira-marl.github.io/}{Project}}
@@ -107,7 +116,7 @@ How intelligence emerges in collectives of interacting agents (multi-agent reinf
   \item Improved average social welfare by up to 29\% over uniform and agent-specific multiplier baselines across CityLearn, MABIM, Harvest, and MetaDrive (3 to 400 agents).
 \end{points}
 
-\project{\textbf{Role Drift in Compound LLM Systems} \textbf{[2]}
+\project{\textbf{Role Drift in Compound LLM Systems} \textbf{[3]}
   \blink{https://arxiv.org/abs/2607.21627}{arXiv}
   \blink{https://venturebeat.com/ai/one-ai-module-faked-86-of-a-pipelines-accuracy-gains-by-feeding-another-the-answers}{VentureBeat}}
   {Apr 2026 -- Sep 2026}{Advised by Prof. \Bakker, MIT}
@@ -117,7 +126,7 @@ How intelligence emerges in collectives of interacting agents (multi-agent reinf
   \item Proposed Role Anchor, a training objective that preserves the influence of role specifications while allowing modules to improve under end-to-end optimization.
 \end{points}
 
-\project{\textbf{RE-PO: Robust LLM Preference Alignment} (ICLR 2026) \textbf{[4]}
+\project{\textbf{RE-PO: Robust LLM Preference Alignment} (ICLR 2026) \textbf{[5]}
   \blink{https://arxiv.org/abs/2509.24159}{arXiv} \blink{https://repo-alignment.github.io/}{Project}}
   {Mar 2025 -- Sep 2025}{Advised by Prof. \ulink{https://web.ee.tsinghua.edu.cn/wangyu/en/}{Yu Wang}, Tsinghua University}
 \begin{points}
@@ -125,7 +134,7 @@ How intelligence emerges in collectives of interacting agents (multi-agent reinf
   \item Proved convergence to the true noise level under calibration and improved AlpacaEval 2 win rates by up to 7.0 percentage points on Mistral-7B and Llama-3-8B, with additional gains on Arena-Hard and MultiPref.
 \end{points}
 
-\project{\textbf{Safe Control via Pareto Control Barrier Functions} (ACC 2025) \textbf{[5]}
+\project{\textbf{Safe Control via Pareto Control Barrier Functions} (ACC 2025) \textbf{[6]}
   \blink{https://arxiv.org/abs/2410.04260}{arXiv}}
   {May 2024 -- Oct 2024}{Advised by Prof. \Bayen, UC Berkeley}
 \begin{points}
@@ -133,7 +142,7 @@ How intelligence emerges in collectives of interacting agents (multi-agent reinf
   \item Matched the Hamilton--Jacobi viability kernel on a 2D inverted pendulum and achieved a 700\% larger inner safe set than the benchmark on a 12-D quadrotor obstacle-avoidance task.
 \end{points}
 
-\project{\textbf{Virtual Nodes for Long-term Traffic Prediction} (TRB 2025) \textbf{[6]}
+\project{\textbf{Virtual Nodes for Long-term Traffic Prediction} (TRB 2025) \textbf{[7]}
   \blink{https://arxiv.org/abs/2501.10048}{arXiv}}
   {May 2024 -- Sep 2024}{Advised by Prof. \ulink{https://zhaojinhua.com/}{Jinhua Zhao}, MIT}
 \begin{points}
