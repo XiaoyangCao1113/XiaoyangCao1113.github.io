@@ -47,6 +47,11 @@
 % Simple two-column row: left text, right-aligned date
 \newcommand{\row}[2]{\par #1\hfill #2\par}
 
+% Shown at the top right of page 1; change it whenever the CV content changes
+\newcommand{\cvupdated}{December 2026}
+\AddToHookNext{shipout/background}{% drawn on the page, so it takes no space in the layout
+  \put(\dimexpr\paperwidth-0.78in\relax,-0.5in){\makebox[0pt][r]{\normalsize\textbf{Last updated:} \cvupdated}}}
+
 \begin{document}
 
 % ================= header =================
